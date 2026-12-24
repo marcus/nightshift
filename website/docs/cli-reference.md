@@ -52,14 +52,26 @@ Non-interactive contexts (daemon, cron, piped output) skip the confirmation prom
 ## Preview Options
 
 ```bash
-nightshift preview                # Default view
-nightshift preview -n 3           # Next 3 runs
-nightshift preview --long         # Detailed view
-nightshift preview --explain      # With prompt previews
-nightshift preview --plain        # No pager
-nightshift preview --json         # JSON output
-nightshift preview --write ./dir  # Write prompts to files
+nightshift preview                                             # Default view
+nightshift preview -n 3                                        # Next 3 runs
+nightshift preview --project ~/code/myapp --task lint-fix      # Preview lint-fix for one project
+nightshift preview --long                                      # Show full plan prompts
+nightshift preview --explain                                   # Show budget and task-filter diagnostics
+nightshift preview --plain                                     # No pager
+nightshift preview --json                                      # JSON output with full plan prompts
+nightshift preview --write ./dir                               # Write plan prompts to files
 ```
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--runs`, `-n` | `3` | Number of upcoming runs to preview. Must be a positive integer. |
+| `--project`, `-p` | Configured projects or the current directory | Preview only the specified project directory. |
+| `--task`, `-t` | Automatic task selection | Preview only the specified task type, such as `lint-fix`. |
+| `--long` | `false` | Show full plan prompts in text output. The default text view truncates long prompts. |
+| `--explain` | `false` | Show budget and task-filter diagnostics in text output, including task eligibility details such as cost estimates and cooldowns. |
+| `--plain` | `false` | Print text output directly without the gum pager. |
+| `--json` | `false` | Output JSON with full plan prompts and available diagnostics. |
+| `--write` | | Write full plan prompts to files in the specified directory, creating it if needed. |
 
 ## Task Commands
 
